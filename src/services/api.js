@@ -42,7 +42,7 @@ class ApiClient {
 
       // 2. Check Subdomain (e.g. leader.election.digicoders.in -> leader)
       const hostname = window.location.hostname.toLowerCase();
-      const ignoredHosts = ['localhost', '127.0.0.1', 'vercel.app', 'netlify.app', 'render.com', 'pages.dev', 'github.io', 'firebaseapp.com'];
+      const ignoredHosts = ['localhost', '127.0.0.1', 'vercel.app', 'netlify.app', 'render.com', 'pages.dev', 'github.io', 'firebaseapp.com', 'vikasdarpan.com'];
       const isIgnored = ignoredHosts.some(d => hostname.includes(d));
       if (!isIgnored && hostname.includes('.')) {
         const parts = hostname.split('.');
