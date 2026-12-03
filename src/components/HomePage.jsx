@@ -9,7 +9,29 @@ import { useLanguage } from '../context/LanguageContext';
 import UserAvatar from './UserAvatar';
 import GuestAreaModal from './GuestAreaModal';
 import { FaXTwitter, FaFacebookF, FaInstagram, FaYoutube } from 'react-icons/fa6';
-import { HiLanguage } from 'react-icons/hi2';
+import {
+  HiLanguage,
+  HiWrenchScrewdriver,
+  HiCalendarDays,
+  HiChartBar,
+  HiFolderOpen,
+  HiClipboardDocumentList,
+  HiIdentification,
+  HiMapPin,
+  HiDocumentDuplicate,
+  HiPaintBrush,
+  HiNewspaper,
+  HiPhoto,
+  HiVideoCamera,
+  HiTrophy,
+  HiSparkles,
+  HiUser,
+  HiPencilSquare,
+  HiBell,
+  HiMagnifyingGlass,
+  HiShieldCheck,
+  HiDocumentText
+} from 'react-icons/hi2';
 import { toast } from 'react-toastify';
 import { getMediaUrl } from '../utils/mediaUrl';
 import { shareContent } from '../utils/shareAndDownload';
@@ -492,16 +514,28 @@ export default function HomePage() {
     });
   }, [devProjects, language]);
 
-  // Categories / Quick Actions Grid
+  // Categories / Quick Actions Grid (Includes all Menu & Profile pages)
   const categories = [
-    { name: t('development'), icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4', bgColor: 'bg-[#e8f5e9]', color: 'text-[#2e7d32]', path: '/works' },
-    { name: t('events'), icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z', bgColor: 'bg-[#fff3e0]', color: 'text-[#ef6c00]', path: '/events' },
-    { name: t('polls'), icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z', bgColor: 'bg-[#e3f2fd]', color: 'text-[#1565c0]', path: '/polls' },
-    { name: t('complaint'), icon: 'M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z', bgColor: 'bg-[#fff3e0]', color: 'text-[#d84315]', path: '/my-complaints' },
-    { name: t('membership'), icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z', bgColor: 'bg-[#ffebee]', color: 'text-[#c62828]', path: '/membership' },
-    { name: t('gallery'), icon: 'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z', bgColor: 'bg-[#e8f5e9]', color: 'text-[#2e7d32]', path: '/photo-gallery' },
-    { name: t('about'), icon: 'M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z', bgColor: 'bg-[#f3e5f5]', color: 'text-[#8e24aa]', path: '/about' },
-    { name: t('news'), icon: 'M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z', bgColor: 'bg-[#e0f7fa]', color: 'text-[#00838f]', path: '/latest-updates' },
+    { name: t('development'), iconComponent: HiWrenchScrewdriver, bgColor: 'bg-[#e8f5e9]', color: 'text-[#2e7d32]', path: '/works' },
+    { name: t('events'), iconComponent: HiCalendarDays, bgColor: 'bg-[#fff3e0]', color: 'text-[#ef6c00]', path: '/events' },
+    { name: t('polls'), iconComponent: HiChartBar, bgColor: 'bg-[#e3f2fd]', color: 'text-[#1565c0]', path: '/polls' },
+    { name: language === 'hi' ? 'जन समस्या' : 'My Complaints', iconComponent: HiFolderOpen, bgColor: 'bg-[#fff3e0]', color: 'text-[#d84315]', path: '/my-complaints' },
+    { name: language === 'hi' ? 'नई शिकायत' : 'File Complaint', iconComponent: HiClipboardDocumentList, bgColor: 'bg-red-50', color: 'text-red-600', path: '/complaint' },
+    { name: t('membership'), iconComponent: HiIdentification, bgColor: 'bg-[#ffebee]', color: 'text-[#c62828]', path: '/membership' },
+    { name: language === 'hi' ? 'मेरा क्षेत्र' : 'My Area', iconComponent: HiMapPin, bgColor: 'bg-emerald-50', color: 'text-emerald-600', path: '/my-area' },
+    { name: language === 'hi' ? 'संकल्प पत्र' : 'Manifesto', iconComponent: HiDocumentDuplicate, bgColor: 'bg-rose-50', color: 'text-rose-600', path: '/manifesto', direct: true },
+    { name: t('posterStudio'), iconComponent: HiPaintBrush, bgColor: 'bg-amber-50', color: 'text-amber-600', path: '/poster-generator' },
+    { name: t('news'), iconComponent: HiNewspaper, bgColor: 'bg-[#e0f7fa]', color: 'text-[#00838f]', path: '/latest-updates', direct: true },
+    { name: t('photoGallery'), iconComponent: HiPhoto, bgColor: 'bg-pink-50', color: 'text-pink-600', path: '/photo-gallery', direct: true },
+    { name: t('videoGallery'), iconComponent: HiVideoCamera, bgColor: 'bg-violet-50', color: 'text-violet-600', path: '/video-gallery', direct: true },
+    { name: t('volunteer'), iconComponent: HiTrophy, bgColor: 'bg-indigo-50', color: 'text-indigo-600', path: '/volunteer' },
+    { name: t('about'), iconComponent: HiSparkles, bgColor: 'bg-[#f3e5f5]', color: 'text-[#8e24aa]', path: '/about', direct: true },
+    { name: t('myProfile'), iconComponent: HiUser, bgColor: 'bg-orange-50', color: 'text-[#f37920]', path: '/my-profile', direct: true },
+    { name: language === 'hi' ? 'प्रोफाइल अपडेट' : 'Edit Profile', iconComponent: HiPencilSquare, bgColor: 'bg-sky-50', color: 'text-sky-600', path: '/register', direct: true },
+    { name: t('notifications'), iconComponent: HiBell, bgColor: 'bg-yellow-50', color: 'text-yellow-600', path: '/notifications', direct: true },
+    { name: t('search'), iconComponent: HiMagnifyingGlass, bgColor: 'bg-teal-50', color: 'text-teal-600', path: '/search', direct: true },
+    { name: t('privacyPolicy'), iconComponent: HiShieldCheck, bgColor: 'bg-slate-100', color: 'text-slate-700', path: '/privacy-policy', direct: true },
+    { name: t('termsConditions'), iconComponent: HiDocumentText, bgColor: 'bg-slate-100', color: 'text-slate-700', path: '/terms-conditions', direct: true },
   ];
 
   return (
@@ -753,23 +787,28 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="grid grid-cols-4 gap-y-4 gap-x-2">
-                {categories.map((cat, idx) => (
-                  <div
-                    key={idx}
-                    className="flex flex-col items-center gap-1.5 cursor-pointer group"
-                    onClick={() => {
-                      if (!cat.path) return;
-                      navigateWithAreaCheck(cat.path);
-                    }}
-                  >
-                    <div className={`w-11 h-11 rounded-2xl ${cat.bgColor} flex items-center justify-center shadow-2xs group-hover:shadow-sm group-active:scale-95 transition-all`}>
-                      <svg className={`w-4.5 h-4.5 ${cat.color}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                        <path strokeLinecap="round" strokeLinejoin="round" d={cat.icon} />
-                      </svg>
+                {categories.map((cat, idx) => {
+                  const IconComp = cat.iconComponent;
+                  return (
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center gap-1.5 cursor-pointer group"
+                      onClick={() => {
+                        if (!cat.path) return;
+                        if (cat.direct) {
+                          navigate(cat.path);
+                        } else {
+                          navigateWithAreaCheck(cat.path);
+                        }
+                      }}
+                    >
+                      <div className={`w-11 h-11 rounded-2xl ${cat.bgColor} flex items-center justify-center shadow-2xs group-hover:shadow-sm group-active:scale-95 transition-all`}>
+                        <IconComp className={`w-5 h-5 ${cat.color}`} />
+                      </div>
+                      <span className="text-[0.6rem] font-bold text-gray-700 text-center leading-tight line-clamp-2">{cat.name}</span>
                     </div>
-                    <span className="text-[0.58rem] font-bold text-gray-600 text-center leading-tight">{cat.name}</span>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
