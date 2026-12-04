@@ -546,8 +546,8 @@ export default function MyComplaintsPage() {
 
       {/* 🌟 Complaint Detail & Status Timeline Modal */}
       {selectedComplaint && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden animate-slide-up">
+        <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div className="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col overflow-hidden animate-slide-up">
             
             {/* Modal Header */}
             <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
@@ -564,7 +564,7 @@ export default function MyComplaintsPage() {
             </div>
 
             {/* Modal Scrollable Body */}
-            <div className="p-5 overflow-y-auto flex flex-col gap-5">
+            <div className="p-5 flex-1 min-h-0 overflow-y-auto flex flex-col gap-5">
               
               {/* Image & Details */}
               <div 
