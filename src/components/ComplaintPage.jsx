@@ -44,6 +44,8 @@ export default function ComplaintPage() {
   const [images, setImages] = useState([]); // [{ file, url }]
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [categories, setCategories] = useState([]);
+  const [catSearch, setCatSearch] = useState('');
+  const [catDropdownOpen, setCatDropdownOpen] = useState(false);
 
   // Category fallback themes
   const getCategoryTheme = (name = '') => {
@@ -96,14 +98,36 @@ export default function ComplaintPage() {
         console.warn('Could not load areas:', err);
       }
 
-      // 2. Fetch Categories
+      // 2. Fetch Work Categories from works + Complaint Categories + Defaults
       try {
-        const catRes = await api.getComplaintCategories().catch(() => null);
+        const [worksRes, catRes] = await Promise.all([
+          api.getWorks({ limit: 200 }).catch(() => null),
+          api.getComplaintCategories().catch(() => null),
+        ]);
+        const worksList = Array.isArray(worksRes) ? worksRes : (worksRes?.data || []);
         const catList = Array.isArray(catRes) ? catRes : (catRes?.data || []);
-        if (catList.length > 0) {
-          const mapped = catList.map(c => {
-            const theme = getCategoryTheme(c.name || '');
-            return { id: c.name, name: c.name, nameHi: theme.nameHi };
+
+        const defaultWorkCats = [
+          'Roads & Infrastructure',
+          'Water Supply',
+          'Electricity & Lighting',
+          'Drainage & Sanitation',
+          'Parks & Beautification',
+          'Healthcare & Clinics',
+          'Schools & Education',
+        ];
+
+        const uniqueNames = Array.from(new Set([
+          ...worksList.map(w => w.category).filter(Boolean),
+          ...catList.map(c => c.name).filter(Boolean),
+          ...defaultWorkCats,
+        ]));
+
+        if (uniqueNames.length > 0) {
+          const mapped = uniqueNames.map(name => {
+            const theme = getCategoryTheme(name);
+            const nameHi = theme.nameHi && theme.nameHi !== 'सामान्य समस्या' && theme.nameHi !== name ? theme.nameHi : '';
+            return { id: name, name, nameHi };
           });
           setCategories(mapped);
           setSelectedCategory(mapped[0].id);
@@ -241,17 +265,55 @@ export default function ComplaintPage() {
                   <h2 className="text-sm font-black text-gray-900">{t('selectCategory')}</h2>
                 </div>
               </div>
-              <select
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full h-12 bg-gray-50 border border-gray-200 rounded-2xl px-4 text-xs font-bold text-gray-800 outline-none appearance-none"
-              >
-                {categories.map((cat) => (
-                  <option key={cat.id} value={cat.id}>
-                    {cat.name} {cat.nameHi ? `(${cat.nameHi})` : ''}
-                  </option>
-                ))}
-              </select>
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setCatDropdownOpen(o => !o)}
+                  className="w-full h-12 bg-gray-50 border border-gray-200 rounded-2xl px-4 text-xs font-bold text-gray-800 flex items-center justify-between text-left"
+                >
+                  <span className="truncate">
+                    {(() => {
+                      const sel = categories.find(c => c.id === selectedCategory);
+                      return sel ? `${sel.name}${sel.nameHi ? ` (${sel.nameHi})` : ''}` : t('selectCategory');
+                    })()}
+                  </span>
+                  <span className="text-gray-400 text-[10px] ml-2">{catDropdownOpen ? '▲' : '▼'}</span>
+                </button>
+                {catDropdownOpen && (
+                  <div className="absolute left-0 right-0 mt-1.5 bg-white border border-gray-200 rounded-2xl shadow-lg z-30 p-2">
+                    <input
+                      type="text"
+                      value={catSearch}
+                      onChange={e => setCatSearch(e.target.value)}
+                      placeholder="Search category..."
+                      autoFocus
+                      className="w-full h-9 px-3 mb-1.5 text-xs bg-gray-50 border border-gray-200 rounded-xl outline-none focus:border-gray-400"
+                    />
+                    <div className="max-h-48 overflow-y-auto flex flex-col gap-0.5">
+                      {categories
+                        .filter(cat => {
+                          const q = catSearch.trim().toLowerCase();
+                          if (!q) return true;
+                          return (cat.name || '').toLowerCase().includes(q) || (cat.nameHi || '').toLowerCase().includes(q);
+                        })
+                        .map(cat => (
+                          <button
+                            key={cat.id}
+                            type="button"
+                            onClick={() => {
+                              setSelectedCategory(cat.id);
+                              setCatDropdownOpen(false);
+                              setCatSearch('');
+                            }}
+                            className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-colors ${selectedCategory === cat.id ? 'bg-orange-50 text-orange-700' : 'text-gray-700 hover:bg-gray-50'}`}
+                          >
+                            {cat.name} {cat.nameHi ? `(${cat.nameHi})` : ''}
+                          </button>
+                        ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Step 2: Area & Landmark */}

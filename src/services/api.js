@@ -349,6 +349,12 @@ class ApiClient {
     });
   }
 
+  getWorkCategories() {
+    return this.request('/work-categories', {
+      method: 'GET',
+    });
+  }
+
   createComplaint(data) {
     return this.request('/complaints', {
       method: 'POST',
