@@ -654,6 +654,33 @@ export default function MyComplaintsPage() {
                 </div>
               </div>
 
+              {/* Assigned Staff Contact Card */}
+              {selectedComplaint.assignedTo && typeof selectedComplaint.assignedTo === 'object' && (
+                <div className="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+                  <div>
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-700">
+                      {language === 'en' ? 'Assigned Officer' : 'नियुक्त अधिकारी / स्टाफ'}
+                    </span>
+                    <div className="text-sm font-black text-slate-900 mt-0.5">
+                      {selectedComplaint.assignedTo.name || 'Office Staff'}
+                    </div>
+                    {selectedComplaint.assignedTo.department && (
+                      <div className="text-xs font-semibold text-sky-800">
+                        {language === 'en' ? 'Department' : 'विभाग'}: {selectedComplaint.assignedTo.department}
+                      </div>
+                    )}
+                  </div>
+                  {selectedComplaint.assignedTo.phone && (
+                    <a
+                      href={`tel:${selectedComplaint.assignedTo.phone}`}
+                      className="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs shrink-0"
+                    >
+                      📞 {selectedComplaint.assignedTo.phone}
+                    </a>
+                  )}
+                </div>
+              )}
+
               {/* Resolution Proof Section if Resolved */}
               {selectedComplaint.status === 'Resolved' && (
                 <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-2">

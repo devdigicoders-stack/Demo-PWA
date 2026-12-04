@@ -71,6 +71,7 @@ import PhotoGalleryPage from './components/PhotoGalleryPage';
 import VideoGalleryPage from './components/VideoGalleryPage';
 import LatestUpdatesPage from './components/LatestUpdatesPage';
 import MenuPage from './components/MenuPage';
+import VoterListPage from './components/VoterListPage';
 
 // Placeholder component for future pages
 const Placeholder = ({ name }) => (
@@ -129,6 +130,7 @@ export default function App() {
                 <Route path="/manifesto" element={<ManifestoPage />} />
                 <Route path="/search" element={<SearchPage />} />
                 <Route path="/menu" element={<MenuPage />} />
+                <Route path="/voters" element={<VoterListPage />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                 <Route path="/terms-conditions" element={<TermsPage />} />
 

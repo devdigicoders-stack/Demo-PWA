@@ -563,6 +563,26 @@ class ApiClient {
       body: token ? { token } : {},
     });
   }
+
+  // Voter List / EPIC Lookup APIs
+  getVoters(params = {}) {
+    const q = new URLSearchParams();
+    if (params.search) q.set('search', params.search);
+    if (params.constituency) q.set('constituency', params.constituency);
+    if (params.boothNumber) q.set('boothNumber', params.boothNumber);
+    if (params.page) q.set('page', String(params.page));
+    if (params.limit) q.set('limit', String(params.limit));
+    const qs = q.toString();
+    return this.request(`/voters${qs ? `?${qs}` : ''}`, {
+      method: 'GET',
+    });
+  }
+
+  lookupVoterByEpic(epicNumber) {
+    return this.request(`/voters/epic/${encodeURIComponent(epicNumber)}`, {
+      method: 'GET',
+    });
+  }
 }
 
 export const api = new ApiClient();

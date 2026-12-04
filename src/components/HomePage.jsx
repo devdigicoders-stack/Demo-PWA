@@ -523,6 +523,7 @@ export default function HomePage() {
     { name: language === 'hi' ? 'नई शिकायत' : 'File Complaint', iconComponent: HiClipboardDocumentList, bgColor: 'bg-red-50', color: 'text-red-600', path: '/complaint' },
     { name: t('membership'), iconComponent: HiIdentification, bgColor: 'bg-[#ffebee]', color: 'text-[#c62828]', path: '/membership' },
     { name: language === 'hi' ? 'मेरा क्षेत्र' : 'My Area', iconComponent: HiMapPin, bgColor: 'bg-emerald-50', color: 'text-emerald-600', path: '/my-area' },
+    { name: language === 'hi' ? 'वोटर लिस्ट' : 'Voter List', iconComponent: HiIdentification, bgColor: 'bg-indigo-50', color: 'text-indigo-700', path: '/voters', direct: true },
     { name: language === 'hi' ? 'संकल्प पत्र' : 'Manifesto', iconComponent: HiDocumentDuplicate, bgColor: 'bg-rose-50', color: 'text-rose-600', path: '/manifesto', direct: true },
     { name: t('posterStudio'), iconComponent: HiPaintBrush, bgColor: 'bg-amber-50', color: 'text-amber-600', path: '/poster-generator' },
     { name: t('news'), iconComponent: HiNewspaper, bgColor: 'bg-[#e0f7fa]', color: 'text-[#00838f]', path: '/latest-updates', direct: true },
