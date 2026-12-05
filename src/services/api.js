@@ -28,14 +28,37 @@ class ApiClient {
   }
 
   getTenantSlug() {
+    const envSlug = (import.meta.env.VITE_TENANT_SLUG || import.meta.env.VITE_DEFAULT_TENANT_SLUG || 'demo').trim().toLowerCase();
+
     if (typeof window !== 'undefined') {
+      // Detect .env default tenant change first and purge any stale session/localStorage cache from another tenant
+      try {
+        const storedDefault = localStorage.getItem('pwa_default_tenant_slug');
+        if (storedDefault !== envSlug) {
+          sessionStorage.removeItem('pwa_tenant_slug');
+          localStorage.removeItem('pwa_tenant_slug');
+          localStorage.removeItem('tenant_slug');
+          localStorage.removeItem('token');
+          localStorage.removeItem('pwa_user_profile');
+          for (let i = localStorage.length - 1; i >= 0; i -= 1) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith('pwa_cached_tenant_config_')) {
+              localStorage.removeItem(k);
+            }
+          }
+          localStorage.setItem('pwa_default_tenant_slug', envSlug);
+        }
+      } catch (_) {}
+
       // 1. Check URL query parameters: ?slug=... or ?tenant=... or ?tenant_slug=...
       const urlParams = new URLSearchParams(window.location.search);
       const querySlug = urlParams.get('slug') || urlParams.get('tenant') || urlParams.get('tenant_slug');
       if (querySlug && querySlug.trim()) {
         const cleaned = querySlug.trim().toLowerCase();
         try {
+          sessionStorage.setItem('pwa_tenant_slug', cleaned);
           localStorage.setItem('pwa_tenant_slug', cleaned);
+          localStorage.setItem('pwa_default_tenant_slug', envSlug);
         } catch (_) {}
         return cleaned;
       }
@@ -51,8 +74,12 @@ class ApiClient {
         }
       }
 
-      // 3. Check localStorage
+      // 3. Check sessionStorage / localStorage only when default envSlug hasn't changed
       try {
+        const sessionSlug = sessionStorage.getItem('pwa_tenant_slug');
+        if (sessionSlug && sessionSlug.trim()) {
+          return sessionSlug.trim().toLowerCase();
+        }
         const storedSlug = localStorage.getItem('pwa_tenant_slug');
         if (storedSlug && storedSlug.trim()) {
           return storedSlug.trim().toLowerCase();
@@ -61,7 +88,6 @@ class ApiClient {
     }
 
     // 4. Fallback to env variable
-    const envSlug = (import.meta.env.VITE_DEFAULT_TENANT_SLUG || import.meta.env.VITE_TENANT_SLUG || 'demo').trim().toLowerCase();
     return envSlug;
   }
 
@@ -586,6 +612,20 @@ class ApiClient {
 
   lookupVoterByEpic(epicNumber) {
     return this.request(`/voters/epic/${encodeURIComponent(epicNumber)}`, {
+      method: 'GET',
+    });
+  }
+
+  // Social Media Feed (Synced from Superadmin Meta Credentials)
+  getSocialPosts(params = {}) {
+    const query = new URLSearchParams();
+    if (params.platform && params.platform !== 'all') {
+      query.set('platform', params.platform);
+    }
+    if (params.page) query.set('page', String(params.page));
+    if (params.limit) query.set('limit', String(params.limit));
+    const qs = query.toString();
+    return this.request(`/api/social-media/posts${qs ? `?${qs}` : ''}`, {
       method: 'GET',
     });
   }

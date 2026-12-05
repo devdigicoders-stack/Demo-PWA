@@ -30,7 +30,9 @@ import {
   HiBell,
   HiMagnifyingGlass,
   HiShieldCheck,
-  HiDocumentText
+  HiDocumentText,
+  HiGlobeAlt,
+  HiPlay
 } from 'react-icons/hi2';
 import { toast } from 'react-toastify';
 import { getMediaUrl } from '../utils/mediaUrl';
@@ -51,6 +53,7 @@ export default function HomePage() {
   const [upcomingEvents, setUpcomingEvents] = useState([]);
   const [devProjects, setDevProjects] = useState([]);
   const [galleryPhotos, setGalleryPhotos] = useState([]);
+  const [socialPosts, setSocialPosts] = useState([]);
   const [aboutLeader, setAboutLeader] = useState(null);
   const [unreadCount, setUnreadCount] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
@@ -242,10 +245,19 @@ export default function HomePage() {
         });
         setGalleryPhotos(validGalleryPhotos);
 
-        // 8. Fetch About Leader
-        const leaderRes = await api.getAboutLeader().catch(() => null);
+        // 8. Fetch About Leader & Synced Social Media Posts
+        const [leaderRes, socialRes] = await Promise.all([
+          api.getAboutLeader().catch(() => null),
+          api.getSocialPosts({ limit: 6 }).catch(() => null),
+        ]);
         if (leaderRes) {
           setAboutLeader(leaderRes);
+        }
+        const socialPayload = socialRes?.data && !Array.isArray(socialRes.data) ? socialRes.data : socialRes;
+        if (Array.isArray(socialPayload?.items)) {
+          setSocialPosts(socialPayload.items);
+        } else {
+          setSocialPosts([]);
         }
       } catch (err) {
         console.warn('Error loading home data:', err);
@@ -527,6 +539,7 @@ export default function HomePage() {
     { name: language === 'hi' ? 'संकल्प पत्र' : 'Manifesto', iconComponent: HiDocumentDuplicate, bgColor: 'bg-rose-50', color: 'text-rose-600', path: '/manifesto', direct: true },
     { name: t('posterStudio'), iconComponent: HiPaintBrush, bgColor: 'bg-amber-50', color: 'text-amber-600', path: '/poster-generator' },
     { name: t('news'), iconComponent: HiNewspaper, bgColor: 'bg-[#e0f7fa]', color: 'text-[#00838f]', path: '/latest-updates', direct: true },
+    { name: language === 'hi' ? 'सोशल वॉल' : 'Social Feed', iconComponent: HiGlobeAlt, bgColor: 'bg-indigo-50', color: 'text-indigo-600', path: '/social', direct: true },
     { name: t('photoGallery'), iconComponent: HiPhoto, bgColor: 'bg-pink-50', color: 'text-pink-600', path: '/photo-gallery', direct: true },
     { name: t('videoGallery'), iconComponent: HiVideoCamera, bgColor: 'bg-violet-50', color: 'text-violet-600', path: '/video-gallery', direct: true },
     { name: t('volunteer'), iconComponent: HiTrophy, bgColor: 'bg-indigo-50', color: 'text-indigo-600', path: '/volunteer' },
@@ -1164,6 +1177,132 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
+
+            {/* Live Social Media Feed Preview (Superadmin Meta Integration) */}
+            {socialPosts && socialPosts.length > 0 && (
+              <>
+                <div className="h-2 bg-[#f8fafc] my-5"></div>
+                <div className="px-5">
+                  <div className="flex items-center justify-between mb-3.5">
+                    <div>
+                      <h2 className="text-base font-extrabold text-[#1e293b]">
+                        {language === 'hi' ? 'सोशल मीडिया लाइव' : 'Social Media Updates'}
+                      </h2>
+                      <p className="text-[11px] font-semibold text-gray-400">
+                        Facebook & Instagram
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => navigate('/social')}
+                      className="text-xs font-bold transition-opacity hover:opacity-80"
+                      style={{ color: secondaryColor }}
+                    >
+                      {t('viewAll')}
+                    </button>
+                  </div>
+
+                  <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-1">
+                    {socialPosts.map((post) => {
+                      const isFb = post.platform === 'facebook';
+                      const firstSlide =
+                        Array.isArray(post.carouselItems) && post.carouselItems.length > 0
+                          ? post.carouselItems[0]
+                          : null;
+                      const previewImg =
+                        firstSlide?.thumbnailUrl ||
+                        firstSlide?.mediaUrl ||
+                        post.thumbnailUrl ||
+                        post.mediaUrl;
+                      const isVideo =
+                        post.mediaType === 'VIDEO' ||
+                        post.mediaType === 'REEL' ||
+                        firstSlide?.mediaType === 'VIDEO';
+
+                      return (
+                        <div
+                          key={`${post.platform}:${post.originalPostId || post._id}`}
+                          onClick={() => navigate('/social')}
+                          className="w-[245px] shrink-0 bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden flex flex-col cursor-pointer active:scale-[0.98] transition-transform"
+                        >
+                          <div className="px-3 py-2 border-b border-gray-100 flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span
+                                className="w-6 h-6 rounded-full flex items-center justify-center text-white shrink-0"
+                                style={{ backgroundColor: isFb ? '#1877F2' : '#E4405F' }}
+                              >
+                                {isFb ? (
+                                  <FaFacebookF className="w-3 h-3" />
+                                ) : (
+                                  <FaInstagram className="w-3 h-3" />
+                                )}
+                              </span>
+                              <span className="text-[11px] font-extrabold text-gray-800 truncate">
+                                {isFb ? 'Facebook' : 'Instagram'}
+                              </span>
+                            </div>
+                            {post.publishedAt && (
+                              <span className="text-[10px] font-semibold text-gray-400 shrink-0">
+                                {new Date(post.publishedAt).toLocaleDateString('en-IN', {
+                                  day: '2-digit',
+                                  month: 'short',
+                                })}
+                              </span>
+                            )}
+                          </div>
+
+                          {previewImg ? (
+                            <div className="relative h-36 w-full bg-gray-100 overflow-hidden">
+                              {isVideo && !post.thumbnailUrl && !firstSlide?.thumbnailUrl ? (
+                                <video
+                                  src={previewImg}
+                                  muted
+                                  playsInline
+                                  preload="metadata"
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <img
+                                  src={previewImg}
+                                  alt={post.caption?.slice(0, 40) || 'Social Post'}
+                                  className="w-full h-full object-cover"
+                                  onError={(e) => {
+                                    e.currentTarget.style.display = 'none';
+                                  }}
+                                />
+                              )}
+                              {isVideo && (
+                                <span className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/65 text-white flex items-center justify-center">
+                                  <HiPlay className="w-3.5 h-3.5" />
+                                </span>
+                              )}
+                            </div>
+                          ) : null}
+
+                          <div className="p-3 flex-1 flex flex-col justify-between gap-2">
+                            <p className="text-xs font-semibold text-gray-700 line-clamp-2 leading-snug">
+                              {post.caption || (isFb ? 'Facebook Update' : 'Instagram Update')}
+                            </p>
+                            {post.permalink && (
+                              <a
+                                href={post.permalink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="text-[11px] font-extrabold inline-flex items-center gap-1"
+                                style={{ color: primaryColor }}
+                              >
+                                {language === 'hi' ? 'पोस्ट देखें →' : 'View Post →'}
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </>
+            )}
 
             {/* Social Media & Contact Helpline Bar */}
             {(() => {

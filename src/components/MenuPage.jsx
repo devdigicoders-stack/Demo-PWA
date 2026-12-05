@@ -24,6 +24,7 @@ import {
   HiChevronRight,
   HiCheckBadge,
   HiSparkles,
+  HiGlobeAlt,
   HiArrowRightOnRectangle
 } from 'react-icons/hi2';
 import { toast } from 'react-toastify';
@@ -164,6 +165,14 @@ export default function MenuPage() {
           path: '/latest-updates',
           bgColor: 'bg-teal-50',
           icon: <HiNewspaper className="w-5 h-5 text-teal-600" />
+        },
+        {
+          id: 'social',
+          title: language === 'hi' ? 'सोशल मीडिया वॉल' : 'Social Media Wall',
+          subtitle: language === 'hi' ? 'फेसबुक एवं इंस्टाग्राम लाइव अपडेट्स' : 'Live Facebook & Instagram posts',
+          path: '/social',
+          bgColor: 'bg-indigo-50',
+          icon: <HiGlobeAlt className="w-5 h-5 text-indigo-600" />
         },
         {
           id: 'photo',

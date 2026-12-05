@@ -70,6 +70,7 @@ import MyComplaintsPage from './components/MyComplaintsPage';
 import PhotoGalleryPage from './components/PhotoGalleryPage';
 import VideoGalleryPage from './components/VideoGalleryPage';
 import LatestUpdatesPage from './components/LatestUpdatesPage';
+import SocialUpdatesPage from './components/SocialUpdatesPage';
 import MenuPage from './components/MenuPage';
 import VoterListPage from './components/VoterListPage';
 
@@ -127,6 +128,7 @@ export default function App() {
                 <Route path="/photo-gallery" element={<PhotoGalleryPage />} />
                 <Route path="/video-gallery" element={<VideoGalleryPage />} />
                 <Route path="/latest-updates" element={<LatestUpdatesPage />} />
+                <Route path="/social" element={<SocialUpdatesPage />} />
                 <Route path="/manifesto" element={<ManifestoPage />} />
                 <Route path="/search" element={<SearchPage />} />
                 <Route path="/menu" element={<MenuPage />} />
