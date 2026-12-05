@@ -8,7 +8,6 @@ const getBaseUrl = () => {
 };
 
 const BASE_URL = getBaseUrl();
-const DEFAULT_TENANT_SLUG = import.meta.env.VITE_DEFAULT_TENANT_SLUG || 'demo';
 
 class ApiClient {
   constructor() {
